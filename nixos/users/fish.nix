@@ -11,6 +11,9 @@
     };
 
     interactiveShellInit = ''
+      set -g fish_greeting ""
+      pfetch
+
       pay-respects fish --alias thefuck | source
 
       function starship_transient_prompt_func

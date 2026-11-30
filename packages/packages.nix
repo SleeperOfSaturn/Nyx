@@ -69,6 +69,7 @@ pkgs: with pkgs; [
     nicotine-plus
     gimp
     tsukimi
+    (callPackage ./mdex.nix {})
 
     # Games and education
     heroic
@@ -83,6 +84,7 @@ pkgs: with pkgs; [
     parted
 
     # syd
+    nushell
     evolution
     wezterm
     ghostty

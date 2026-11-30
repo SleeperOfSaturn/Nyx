@@ -1,7 +1,7 @@
 # home/lazyvim.nix
 #
 # LazyVim configuration:
-# Gruvbox Dark Hard, Blink completion, C/C++ and Nix tooling.
+# gruvbox-dark-harder (self-contained), Blink completion, C/C++ and Nix tooling.
 
 { config, pkgs, lib, ... }:
 
@@ -14,21 +14,20 @@
     };
   };
 
-  xdg.configFile."nvim/lua/plugins/gruvbox.lua".text = ''
+  # Colorscheme file: loaded by :colorscheme from ~/.config/nvim/colors/
+  xdg.configFile."nvim/colors/gruvbox-dark-harder.lua".source =
+    ../nixos/assets/gruvbox-dark-harder/nvim.lua;
+
+  # Set LazyVim's colorscheme through its own spec options, and disable the
+  # default tokyonight so it can't be applied.
+  xdg.configFile."nvim/lua/plugins/theme.lua".text = ''
     return {
+      { "folke/tokyonight.nvim", enabled = false },
       {
-        "ellisonleao/gruvbox.nvim",
-        priority = 1000,
+        "LazyVim/LazyVim",
         opts = {
-          contrast = "hard",
-          terminal_colors = true,
-          transparent_mode = false,
+          colorscheme = "gruvbox-dark-harder",
         },
-        config = function(_, opts)
-          require("gruvbox").setup(opts)
-          vim.o.background = "dark"
-          vim.cmd.colorscheme("gruvbox")
-        end,
       },
     }
   '';
@@ -83,8 +82,7 @@
       },
     }
   '';
-  xdg.configFile."nvim/lua/themes/gruvbox-dark-harder.lua".source =
-    ../nixos/assets/gruvbox-dark-harder/nvim.lua;
+
   home.packages = with pkgs; [
     gcc
     gdb
@@ -95,4 +93,3 @@
     fd
   ];
 }
-
