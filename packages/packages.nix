@@ -83,6 +83,7 @@ pkgs: with pkgs; [
     parted
 
     # syd
+    evolution
     wezterm
     ghostty
     drumgizmo

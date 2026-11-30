@@ -1,16 +1,29 @@
 { config, pkgs, ... }:
 
+let
+  vesktop = pkgs.vesktop.overrideAttrs (old: {
+    postInstall = (old.postInstall or "") + ''
+      for desktop_file in "$out"/share/applications/*.desktop; do
+        [ -f "$desktop_file" ] || continue
+
+        sed -i '/^X-GNOME-UsesNotifications=/d' "$desktop_file"
+        printf '%s\n' 'X-GNOME-UsesNotifications=true' >> "$desktop_file"
+      done
+    '';
+  });
+in
 {
   programs.nixcord = {
     enable = true;
-    vesktop.enable = true;
     discord.enable = false;
+
+    vesktop = {
+      enable = true;
+      package = vesktop;
+    };
 
     config = {
       useQuickCss = true;
-      themeLinks = [
-        "https://raw.githubusercontent.com/ricewind012/discord-gnome-theme/master/gnome.theme.css"
-      ];
       plugins = {
         accountPanelServerProfile.enable = true;
         alwaysAnimate.enable = true;

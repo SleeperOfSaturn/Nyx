@@ -16,4 +16,5 @@
     '';
   };
   boot.loader.limine.efiInstallAsRemovable = false;
+  boot.loader.efi.canTouchEfiVariables = true;
 }

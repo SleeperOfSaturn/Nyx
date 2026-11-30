@@ -83,7 +83,8 @@
       },
     }
   '';
-
+  xdg.configFile."nvim/lua/themes/gruvbox-dark-harder.lua".source =
+    ../nixos/assets/gruvbox-dark-harder/nvim.lua;
   home.packages = with pkgs; [
     gcc
     gdb

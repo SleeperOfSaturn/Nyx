@@ -18,13 +18,13 @@
     # Package Management
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     syd.url = "github:sidharthify/syd";
-    pkgit = {
-      url = "git+https://git.symlinx.net/pkgit";
-      flake = false;
-    };
+    #pkgit = {
+    #  url = "git+https://git.symlinx.net/pkgit";
+    #  flake = false;
+    #};
 
     # Application Packages
-    durdraw.url = "github:Daaboulex/durdraw-nix";
+    durdraw.url = "github:durdraw/durdraw";
     helium-browser.url = "github:AlvaroParker/helium-nix";
     zen-browser.url = "github:youwen5/zen-browser-flake";
     blueferry.url = "github:piercegwang/nix-flake-blueferry";
@@ -41,6 +41,11 @@
       flake = false;
     };
 
+    peek-flake = {
+      url = "github:SleeperOfSaturn/peek-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Configurator Packages
     lazyvim-nix.url = "github:pfassina/lazyvim-nix";
     nixcord.url = "github:4evy/nixcord";
@@ -53,6 +58,7 @@
     home-manager,
     lazyvim-nix,
     nix-flatpak,
+    peek-flake,
     ...
   } @ inputs: {
 
@@ -65,8 +71,6 @@
 
       modules = [
         ./nixos/configuration.nix
-
-        inputs.nixos-hardware.nixosModules.microsoft-surface-common
         nix-flatpak.nixosModules.nix-flatpak
         inputs.blueferry.nixosModules.default
         home-manager.nixosModules.home-manager
