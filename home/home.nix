@@ -5,10 +5,10 @@
   home.stateVersion = "26.05";
 
   imports = [
-    ./nixcord.nix
     ./firefox.nix
     ./lazyvim.nix
     ./ghostty.nix
+    ./nixcord.nix
   ];
 
   xdg.userDirs = {
@@ -23,6 +23,29 @@
     music = "${config.home.homeDirectory}/Music";
     pictures = "${config.home.homeDirectory}/Pictures";
     videos = "${config.home.homeDirectory}/Videos";
+  };
+
+  xdg.desktopEntries.vesktop = {
+    name = "Vesktop";
+    genericName = "Internet Messenger";
+    exec = "vesktop %U";
+    icon = "vesktop";
+    terminal = false;
+
+    categories = [
+      "Network"
+      "InstantMessaging"
+      "Chat"
+    ];
+
+    mimeType = [
+      "x-scheme-handler/discord"
+    ];
+
+    settings = {
+      StartupWMClass = "Vesktop";
+      X-GNOME-UsesNotifications = "true";
+    };
   };
 }
 
