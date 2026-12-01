@@ -1,5 +1,5 @@
 {
-  description = "Saturn's flake";
+  description = "Nyx";
 
   inputs = {
 
@@ -49,6 +49,10 @@
     # Configurator Packages
     lazyvim-nix.url = "github:pfassina/lazyvim-nix";
     nixcord.url = "github:4evy/nixcord";
+
+    # Pantheon development package set
+    pantheon-nixpkgs.url =
+      "github:amz-x/nixpkgs/nixos-unstable-pantheon";
   };
 
   outputs = {
@@ -75,14 +79,36 @@
         inputs.blueferry.nixosModules.default
         home-manager.nixosModules.home-manager
 
-        # Master package set, available as pkgs.master
         {
           nixpkgs.overlays = [
+            # Master package set
             (final: prev: {
               master = import nixpkgs-master {
                 inherit (final) system config;
               };
             })
+        
+            (final: prev:
+              let
+                pantheonFork = import inputs.pantheon-nixpkgs {
+                  inherit (final) system config;
+                };
+              in
+              {
+                switchboard-plug-useraccounts =
+                  pantheonFork.pantheon.switchboard-plug-useraccounts;
+              }
+            )
+          ];
+        }
+
+        {
+          disabledModules = [
+            "services/desktop-managers/pantheon.nix"
+          ];
+        
+          imports = [
+            "${inputs.pantheon-nixpkgs}/nixos/modules/services/desktop-managers/pantheon.nix"
           ];
         }
 

@@ -556,6 +556,22 @@
         "url": "https://devimages-cdn.apple.com/design/resources/download/NY.dmg"
       }
     },
+    "pantheon-nixpkgs": {
+      "locked": {
+        "lastModified": 1796021892,
+        "narHash": "sha256-ZJIyvD8wQkoHQbz7liwRR64pCBX+BK91xClQpz068E8=",
+        "owner": "amz-x",
+        "repo": "nixpkgs",
+        "rev": "e9a73e11ec0c8519cd705f7910a7e4e8ee071083",
+        "type": "github"
+      },
+      "original": {
+        "owner": "amz-x",
+        "ref": "nixos-unstable-pantheon",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "peek-flake": {
       "inputs": {
         "nixpkgs": [
@@ -590,6 +606,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_7",
         "nixpkgs-master": "nixpkgs-master",
+        "pantheon-nixpkgs": "pantheon-nixpkgs",
         "peek-flake": "peek-flake",
         "sunshine-virt-display": "sunshine-virt-display",
         "syd": "syd",

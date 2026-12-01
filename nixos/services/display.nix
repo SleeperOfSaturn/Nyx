@@ -1,21 +1,36 @@
 { pkgs, ... }:
 
 {
-  # Enable the X11 windowing system.
+  # Enable X11.
   services.xserver.enable = true;
 
-  # Enable the Pantheon Desktop Environment.
-  services.xserver.displayManager.lightdm.enable = true;
+  # LightDM with the Pantheon greeter.
+  services.xserver.displayManager.lightdm = {
+    enable = true;
+
+    greeters = {
+      pantheon.enable = true;
+      gtk.enable = false;
+    };
+  };
+
+  # Pantheon desktop.
   services.desktopManager.pantheon = {
     enable = true;
+
     extraWingpanelIndicators = with pkgs; [
       wingpanel-indicator-namarupa
     ];
+
+    extraSwitchboardPlugs = with pkgs; [
+      switchboard-plug-useraccounts
+    ];
   };
 
-  # Configure keymap in X11
+  # X11 keyboard layout.
   services.xserver.xkb = {
     layout = "us";
     variant = "";
   };
 }
+
