@@ -25,11 +25,13 @@
     ./services/steam.nix
     ./services/sunshine.nix
     ./services/tray.nix
+    ./services/wireguard.nix
 
     ./hardware/surface-thermal.nix
     ./hardware/intel-graphics.nix
 
     ./users/fish.nix
+    ./users/zsh.nix
     ./users/saturn.nix
   ];
 

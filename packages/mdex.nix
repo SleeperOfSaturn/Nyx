@@ -49,4 +49,12 @@ stdenv.mkDerivation {
     platforms = lib.platforms.linux;
     mainProgram = "mdex";
   };
+
+  postInstall = ''
+    desktopFile="$out/share/applications/com.github.svandragt.mdex.desktop"
+
+    substituteInPlace "$desktopFile" \
+      --replace-fail "$(grep '^Icon=' "$desktopFile")" \
+                      "Icon=accessories-text-editor"
+  '';
 }

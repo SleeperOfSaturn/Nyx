@@ -2,16 +2,20 @@
 
 let
   vesktop = pkgs.vesktop.overrideAttrs (old: {
-    postInstall = (old.postInstall or "") + ''
-      for desktop_file in "$out"/share/applications/*.desktop; do
-        [ -f "$desktop_file" ] || continue
+    postFixup = (old.postFixup or "") + ''
+      desktop_file="$out/share/applications/vesktop.desktop"
 
-        sed -i '/^X-GNOME-UsesNotifications=/d' "$desktop_file"
-        printf '%s\n' 'X-GNOME-UsesNotifications=true' >> "$desktop_file"
-      done
+      if [ -f "$desktop_file" ]; then
+        sed -i \
+          -e 's/^Icon=.*/Icon=discord/' \
+          -e '/^X-GNOME-UsesNotifications=/d' \
+          -e '/^\[Desktop Entry\]$/a X-GNOME-UsesNotifications=true' \
+          "$desktop_file"
+      fi
     '';
   });
 in
+
 {
   programs.nixcord = {
     enable = true;

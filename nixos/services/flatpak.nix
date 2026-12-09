@@ -1,4 +1,3 @@
-
 { pkgs, ... }:
 
 let
@@ -66,25 +65,26 @@ in
       { appId = "sh.ppy.osu"; origin = "flathub"; }
     ];
 
-    # Expose Nix-managed icon themes to Flatpak applications.
-    overrides.settings.global = {
-      Context.filesystems = [
-        "${elementaryUrutau}/share:ro"
-        "${elementary}/share:ro"
-      ];
-
-      Environment = {
-        XDG_DATA_DIRS = builtins.concatStringsSep ":" [
-          "${elementaryUrutau}/share"
-          "${elementary}/share"
-          "/app/share"
-          "/usr/share"
-          "/usr/share/runtime/share"
-          "/run/host/user-share"
-          "/run/host/share"
+    overrides.settings = {
+      # Global icon theme integration
+      global = {
+        Context.filesystems = [
+          "${elementaryUrutau}/share:ro"
+          "${elementary}/share:ro"
         ];
+
+        Environment = {
+          XDG_DATA_DIRS = builtins.concatStringsSep ":" [
+            "${elementaryUrutau}/share"
+            "${elementary}/share"
+            "/app/share"
+            "/usr/share"
+            "/usr/share/runtime/share"
+            "/run/host/user-share"
+            "/run/host/share"
+          ];
+        };
       };
     };
   };
 }
-

@@ -195,7 +195,7 @@ in
         "privacy.bounceTrackingProtection.mode" = 1;
         "network.cookie.cookieBehavior" = 5;
         "privacy.partition.network_state" = true;
-        "dom.security.https_only_mode" = true;
+        "dom.security.https_only_mode" = false;
         "network.http.referer.XOriginTrimmingPolicy" = 2;
 
         # disable tracking pings and prefetching

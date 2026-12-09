@@ -84,6 +84,18 @@ pkgs: with pkgs; [
     parted
 
     # syd
+    flatpak-builder
+    whatweb
+    ghauri
+    httpx
+    subfinder
+    bind
+    socat
+    nmap
+    ideviceinstaller
+    p7zip
+    qemu
+    usbutils
     nushell
     evolution
     wezterm
@@ -98,4 +110,8 @@ pkgs: with pkgs; [
     gparted
     pfetch
     master.xtool
+    uv
+    stdenv.cc.cc.lib
+    ffmpeg
+    chromaprint
 ]

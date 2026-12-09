@@ -15,6 +15,7 @@
       "audio"
       "input"
       "surface-control"
+      "usbmux"
     ];
   };
   services.gnome.evolution-data-server.enable = true;

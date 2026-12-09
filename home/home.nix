@@ -9,6 +9,7 @@
     ./firefox.nix
     ./lazyvim.nix
     ./ghostty.nix
+    ./tor-proxy.nix
   ];
 
   xdg.userDirs = {

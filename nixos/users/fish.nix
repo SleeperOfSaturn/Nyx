@@ -10,6 +10,40 @@
       fuckoff = "shutdown now";
     };
 
+    shellFunctions = {
+      tor-on = {
+        body = ''
+          sudo systemctl start tor
+          or return 1
+
+          gsettings set org.gnome.system.proxy mode 'manual'
+
+          echo "Tor enabled; desktop SOCKS5 proxy active."
+        '';
+      };
+
+      tor-off = {
+        body = ''
+          sudo systemctl stop tor
+          or return 1
+
+          gsettings set org.gnome.system.proxy mode 'none'
+
+          echo "Tor disabled; desktop proxy disabled."
+        '';
+      };
+
+      tor-status = {
+        body = ''
+          set -l tor_state (systemctl is-active tor)
+          set -l proxy_state (gsettings get org.gnome.system.proxy mode)
+
+          echo "Tor service: $tor_state"
+          echo "Desktop proxy: $proxy_state"
+        '';
+      };
+    };
+
     interactiveShellInit = ''
       set -g fish_greeting ""
       pfetch

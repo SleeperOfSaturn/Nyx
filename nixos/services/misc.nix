@@ -8,4 +8,8 @@
   services.thermald.enable = true;
   services.howdy.enable = false;
   services.ollama.enable = true;
+  services.tor = {
+    enable = true;
+    client.enable = true;
+  };
 }
