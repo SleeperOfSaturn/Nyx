@@ -31,7 +31,7 @@
     ./hardware/intel-graphics.nix
 
     ./users/fish.nix
-    ./users/zsh.nix
+    #./users/zsh.nix
     ./users/saturn.nix
   ];
 

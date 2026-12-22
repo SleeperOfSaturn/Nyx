@@ -48,6 +48,9 @@ in
       { appId = "io.github.flodavid.EspaceLibre"; origin = "appcenter"; }
       { appId = "io.github.jhaygood86.mauborgne"; origin = "appcenter"; }
       { appId = "io.github.leolost2605.detective"; origin = "appcenter"; }
+      { appId = "io.github.ellie_commons.tomato"; origin = "appcenter"; }
+      { appId = "io.github.stsdc.gadget_clock"; origin = "appcenter"; }
+      { appId = "org.gnome.Evince//stable"; origin = "appcenter"; }
       { appId = "org.gnome.FileRoller//stable"; origin = "appcenter"; }
       { appId = "org.gnome.font-viewer"; origin = "appcenter"; }
 
@@ -62,11 +65,11 @@ in
       { appId = "page.codeberg.elly_code.inscriptions"; origin = "flathub"; }
       { appId = "page.codeberg.elly_code.jorts"; origin = "flathub"; }
       { appId = "page.codeberg.elly_code.reminduck"; origin = "flathub"; }
+      { appId = "sh.cider.Cider"; origin = "flathub"; }
       { appId = "sh.ppy.osu"; origin = "flathub"; }
     ];
 
     overrides.settings = {
-      # Global icon theme integration
       global = {
         Context.filesystems = [
           "${elementaryUrutau}/share:ro"

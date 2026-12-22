@@ -195,12 +195,10 @@
       autoload -Uz add-zle-hook-widget
 
       _starship_transient_prompt() {
-        PROMPT='$(starship prompt --profile transient)'
-        RPROMPT=''
         zle .reset-prompt
       }
 
-      add-zle-hook-widget zle-line-finish _starship_transient_prompt
+      add-zle-hook-widget line-finish _starship_transient_prompt
 
       # Greeting
       if command -v pfetch >/dev/null 2>&1; then

@@ -8,23 +8,22 @@
     wantedBy = [ "multi-user.target" ];
     after = [
       "systemd-modules-load.service"
-      "thermald.service"
+      #"thermald.service"
       "power-profiles-daemon.service"
     ];
 
     environment = {
       PYTHONUNBUFFERED = "1";
-      CLAMP_BUDGET_W = "16";      # sustained average the chassis can shed
-      CLAMP_TAU_S = "60";         # heat-soak time constant
-      CLAMP_KNEE_W = "3";         # taper begins at budget - knee
-      CLAMP_PL1_FULL_W = "25.5";  # PL1 when cool (your old tier 0)
-      CLAMP_PL2_W = "40";         # burst limit, kept high
+      CLAMP_BUDGET_W = "16"; # sustained average the chassis can shed
+      CLAMP_TAU_S = "60"; # heat-soak time constant
+      CLAMP_KNEE_W = "3"; # taper begins at budget - knee
+      CLAMP_PL1_FULL_W = "25.5"; # PL1 when cool (your old tier 0)
+      CLAMP_PL2_W = "40"; # burst limit, kept high
     };
 
     serviceConfig = {
       Type = "simple";
-      ExecStart =
-        "${pkgs.python3}/bin/python3 ${../scripts/thermal-clamp.py}";
+      ExecStart = "${pkgs.python3}/bin/python3 ${../scripts/thermal-clamp.py}";
 
       Restart = "on-failure";
       RestartSec = 3;
@@ -41,8 +40,7 @@
 
     serviceConfig = {
       Type = "simple";
-      ExecStart =
-        "${pkgs.python3}/bin/python3 ${../scripts/thermal-telemetry.py}";
+      ExecStart = "${pkgs.python3}/bin/python3 ${../scripts/thermal-telemetry.py}";
 
       Restart = "on-failure";
       RestartSec = 5;
